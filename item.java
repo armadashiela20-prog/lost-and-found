@@ -1,29 +1,32 @@
-package campuslostandfound;                   
+package campuslostandfound;
 
 public class item {
 
-    private String ItemName;
+    private String itemName;
     private String description;
     private String location;
     private String dateReported;
     private String status;
-    
+    private String photoPath;
+
     public item(String itemName, String description,
-        String location, String dateReported,
-        String status) {
+            String location, String dateReported,
+            String status) {
 
-    validateRequiredField(itemName, "Item name");
-    validateRequiredField(description, "Description");
-    validateRequiredField(location, "Location");
-    validateRequiredField(dateReported, "Date");
-    validateRequiredField(status, "Status");
+        validateRequiredField(itemName, "Item name");
+        validateRequiredField(description, "Description");
+        validateRequiredField(location, "Location");
+        validateRequiredField(dateReported, "Date");
+        validateRequiredField(status, "Status");
 
-    this.ItemName = itemName;
-    this.description = description;
-    this.location = location;
-    this.dateReported = dateReported;
-    this.status = status;
-}
+        this.itemName = itemName;
+        this.description = description;
+        this.location = location;
+        this.dateReported = dateReported;
+        this.status = status;
+    }
+
+    // SHARED VALIDATION METHOD
     protected final void validateRequiredField(
             String value, String fieldName) {
 
@@ -32,8 +35,10 @@ public class item {
                     fieldName + " cannot be empty.");
         }
     }
- public String getItemName() {
-        return ItemName;
+
+    // GETTERS
+    public String getItemName() {
+        return itemName;
     }
 
     public String getDescription() {
@@ -51,7 +56,11 @@ public class item {
     public String getStatus() {
         return status;
     }
+    public String getPhotoPath() {
+    return photoPath;
+    }
 
+    // POLYMORPHIC METHODS
     public String getPersonName() {
         return "N/A";
     }
@@ -59,9 +68,11 @@ public class item {
     public String getItemType() {
         return "Item";
     }
- public void setItemName(String ItemName) {
-        validateRequiredField(ItemName, "Item name");
-        this.ItemName = ItemName;
+
+    // SETTERS WITH VALIDATION
+    public void setItemName(String itemName) {
+        validateRequiredField(itemName, "Item name");
+        this.itemName = itemName;
     }
 
     public void setDescription(String description) {
@@ -81,33 +92,17 @@ public class item {
 
     public void setStatus(String status) {
         validateRequiredField(status, "Status");
-
-        if (!status.equalsIgnoreCase("Lost")
-                && !status.equalsIgnoreCase("Found")
-                && !status.equalsIgnoreCase("Claimed")) {
-
-            throw new IllegalArgumentException(
-                    "Invalid status.");
-        }
-
         this.status = status;
     }
+    public void setPhotoPath(String photoPath) {
+    this.photoPath = photoPath;
+    }
 
+    // RETURN ITEM INFORMATION USING POLYMORPHISM
     @Override
     public String toString() {
         return getItemType()
-                + " | " + ItemName
+                + " | " + itemName
                 + " | " + getPersonName();
     }
 }
-    
-
-
-    
-
-    
-
-
-
-
-    
