@@ -1,6 +1,7 @@
+
 package campuslostandfound;
 
-public class item {
+public abstract class item {
 
     private String itemName;
     private String description;
@@ -26,7 +27,6 @@ public class item {
         this.status = status;
     }
 
-    // SHARED VALIDATION METHOD
     protected final void validateRequiredField(
             String value, String fieldName) {
 
@@ -56,20 +56,17 @@ public class item {
     public String getStatus() {
         return status;
     }
+
     public String getPhotoPath() {
-    return photoPath;
+        return photoPath;
     }
 
-    // POLYMORPHIC METHODS
-    public String getPersonName() {
-        return "N/A";
-    }
+    // ABSTRACT METHODS
+    public abstract String getPersonName();
 
-    public String getItemType() {
-        return "Item";
-    }
+    public abstract String getItemType();
 
-    // SETTERS WITH VALIDATION
+    // SETTERS
     public void setItemName(String itemName) {
         validateRequiredField(itemName, "Item name");
         this.itemName = itemName;
@@ -94,11 +91,11 @@ public class item {
         validateRequiredField(status, "Status");
         this.status = status;
     }
+
     public void setPhotoPath(String photoPath) {
-    this.photoPath = photoPath;
+        this.photoPath = photoPath;
     }
 
-    // RETURN ITEM INFORMATION USING POLYMORPHISM
     @Override
     public String toString() {
         return getItemType()
