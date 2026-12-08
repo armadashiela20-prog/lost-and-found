@@ -1,72 +1,83 @@
-# lost-and-found
-# Campus Lost-and-Found Tracker
+Campus Lost-and-Found Tracker
+Project Overview
+The "Campus Lost-and-Found Tracker"is a Java-based desktop application designed to help users manage lost and found items within a campus. It provides a simple graphical user interface where users can add, search, view, update, and delete item records.
 
-## Project Description
+The system also allows users to upload photos of reported items to make identification easier.
 
-The Campus Lost-and-Found Tracker is a Java desktop application designed to help manage lost and found items within the campus. It allows users to record item information, search for records, update item statuses, and delete records.
+Features
 
-The application provides a graphical user interface using Java Swing and uses a singly linked list to manage item records.
+-Add Records– Add information about lost or found items, including the item name, description, location, date reported, person name, and status.
+-Search Records– Find specific records using Linear Search.
+-Show All Records– Display all saved item records in the table.
+-Sort Records A-Z– Arrange item names alphabetically using Insertion Sort.
+-Update Status– Change an item's status when necessary.
+-Delete Records– Remove selected item records.
+-Photo Upload– Upload and preview an image of an item.
 
-## Features
+Object-Oriented Programming Concepts
 
-- **Add Record** – Register a lost or found item.
-- **Search Record** – Find an item using its name.
-- **Show All Records** – Display all registered items.
-- **Update Status** – Change the status of a selected record.
-- **Delete Record** – Remove a selected record.
-- **Item Classification** – Identify records as Lost Item or Found Item.
+This project applies the following Java OOP concepts:
 
-## Technologies Used
+1.Encapsulation– Uses private fields and getter and setter methods to protect and manage item data.
+2.Inheritance– The `LostItem` and `FoundItem` classes inherit common properties and methods from the `item` parent class.
+3.Abstraction– The `item` class is an abstract class that contains abstract methods such as `getPersonName()` and `getItemType()`.
+4.Polymorphism– The child classes override the abstract methods to provide their own implementations.
+
+Data Structures and Algorithms
+
+-Singly Linked List– Uses `Node` and `ItemLinkedList` to organize and store item records.
+-Linear Search– Searches for records by checking the available item information.
+-Insertion Sort– Sorts item names alphabetically from A to Z.
+
+Technologies Used
 
 - Java
 - Java Swing
 - Apache NetBeans IDE
+- Maven
 - Git and GitHub
 
-## Object-Oriented Programming Concepts
+Project Structure
 
-The project applies the following OOP concepts:
-
-- **Encapsulation** – Protects item information using private fields and access methods.
-- **Inheritance** – Uses `LostItem` and `FoundItem` as subclasses of the parent `item` class.
-- **Polymorphism** – Allows the parent `item` reference to hold different item types.
-- **Method Overriding** – Provides specific implementations of inherited methods.
-- **Constructors** – Initialize objects and their attributes.
-
-## Data Structures and Algorithms
-
-The project implements the following DSA concepts:
-
-- **Singly Linked List** – Stores item records using connected nodes.
-- **Array** – Tracks the original indexes of displayed records.
-- **Insertion** – Adds new records to the linked list.
-- **Traversal** – Visits nodes to display records.
-- **Linear Search** – Searches for an item by its name.
-- **Update** – Changes the status of an existing record.
-- **Deletion** – Removes a record from the linked list.
-
-## Project Structure
-
-```text
-campuslostandfound/
+text
+CampusLostAndFound/
 │
-├── item.java
-├── LostItem.java
-├── FoundItem.java
-├── Node.java
-├── ItemLinkedList.java
-├── LostFoundFrame.java
-└── Main.java
-```
+├── src/
+│   └── main/
+│       └── java/
+│           └── campuslostandfound/
+│               ├── CampusLostAndFound.java
+│               ├── LostFoundFrame.java
+│               ├── item.java
+│               ├── LostItem.java
+│               ├── FoundItem.java
+│               ├── Node.java
+│               └── ItemLinkedList.java
+│
+├── item_photos/
+├── pom.xml
+└── README.md
 
-## How to Run
 
-1. Open the project in Apache NetBeans.
-2. Make sure a Java Development Kit (JDK) is installed.
-3. Locate the `LostFoundFrame.java` file.
-4. Run the project's main class.
-5. The Campus Lost-and-Found Tracker window will appear.
+How to Run the System
 
-## Purpose of the Project
+1. Open Apache NetBeans IDE.
+2. Open the project folder.
+3. Wait for Maven to load the project dependencies.
+4. Clean and Build the project.
+5. Run the `CampusLostAndFound.java` main class.
+6. The system's main window will appear.
 
-This project demonstrates the practical application of Object-Oriented Programming and Data Structures and Algorithms in developing a simple campus item management system.
+Limitations
+
+- Item records are stored in the application's linked list while the program is running.
+- Records are not permanently saved after closing the application.
+- Uploaded photos are stored in the project's `item_photos` folder.
+
+Project Purpose
+
+The main purpose of this project is to provide a simple way to organize and manage lost and found items on campus while applying Java programming concepts, data structures, and algorithms.
+
+Developers
+
+Developed as an academic programming project.
