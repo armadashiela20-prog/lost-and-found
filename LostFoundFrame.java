@@ -73,6 +73,7 @@ public LostFoundFrame(ItemLinkedList itemList) {
         jButton3 = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
         jButton5 = new javax.swing.JButton();
+        sortButton = new javax.swing.JButton();
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -267,6 +268,9 @@ public LostFoundFrame(ItemLinkedList itemList) {
         jButton5.setText("Delete");
         jButton5.addActionListener(this::jButton5ActionPerformed);
 
+        sortButton.setText("Sort A-Z");
+        sortButton.addActionListener(this::sortButtonActionPerformed);
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -280,11 +284,13 @@ public LostFoundFrame(ItemLinkedList itemList) {
                 .addComponent(jTextField5)
                 .addGap(18, 18, 18)
                 .addComponent(jButton3)
-                .addGap(48, 48, 48)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(sortButton, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jButton4)
-                .addGap(47, 47, 47)
+                .addGap(31, 31, 31)
                 .addComponent(jButton5)
-                .addGap(98, 98, 98))
+                .addGap(68, 68, 68))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -296,7 +302,8 @@ public LostFoundFrame(ItemLinkedList itemList) {
                     .addComponent(jButton3)
                     .addComponent(jButton4)
                     .addComponent(jButton5)
-                    .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jTextField5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(sortButton))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -314,7 +321,7 @@ public LostFoundFrame(ItemLinkedList itemList) {
                         .addContainerGap()
                         .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 1079, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jPanel1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(87, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -446,6 +453,11 @@ public LostFoundFrame(ItemLinkedList itemList) {
     photoLabel.setText("No Photo Available");
     }
     }//GEN-LAST:event_jTable3MouseClicked
+
+    private void sortButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sortButtonActionPerformed
+        // TODO add your handling code here:
+        sortRecordsByName();
+    }//GEN-LAST:event_sortButtonActionPerformed
 private void clearFields() {
 
     jTextField1.setText("");
@@ -543,6 +555,86 @@ private void displayRecords() {
         originalIndex++;
     }
 }
+
+private void sortRecordsByName() {
+
+    // Count the records in the linked list
+    int total = 0;
+    Node current = itemList.getHead();
+
+    while (current != null) {
+        total++;
+        current = current.getNext();
+    }
+
+    // Store records and their original indexes
+    item[] sortedRecords = new item[total];
+    int[] originalIndexes = new int[total];
+
+    current = itemList.getHead();
+    int index = 0;
+
+    while (current != null) {
+        sortedRecords[index] = current.getData();
+        originalIndexes[index] = index;
+
+        current = current.getNext();
+        index++;
+    }
+
+    // Insertion Sort: arrange item names A-Z
+    for (int i = 1; i < total; i++) {
+
+        item key = sortedRecords[i];
+        int keyIndex = originalIndexes[i];
+
+        int j = i - 1;
+
+        while (j >= 0 &&
+                sortedRecords[j].getItemName()
+                .compareToIgnoreCase(key.getItemName()) > 0) {
+
+            sortedRecords[j + 1] = sortedRecords[j];
+            originalIndexes[j + 1] = originalIndexes[j];
+
+            j--;
+        }
+
+        sortedRecords[j + 1] = key;
+        originalIndexes[j + 1] = keyIndex;
+    }
+
+    // Display sorted records
+    javax.swing.table.DefaultTableModel model =
+            (javax.swing.table.DefaultTableModel) jTable3.getModel();
+
+    model.setRowCount(0);
+    displayedCount = 0;
+
+    for (int i = 0;
+            i < total && displayedCount < displayedIndexes.length;
+            i++) {
+
+        item record = sortedRecords[i];
+
+        model.addRow(new Object[]{
+            record.getItemName(),
+            record.getDescription(),
+            record.getLocation(),
+            record.getDateReported(),
+            record.getItemType(),
+            record.getPersonName(),
+            record.getStatus()
+        });
+
+        displayedIndexes[displayedCount] = originalIndexes[i];
+        displayedCount++;
+    }
+
+    JOptionPane.showMessageDialog(this,
+            "Records sorted alphabetically from A to Z!");
+}
+
 
 private void searchRecord() {
 
@@ -750,6 +842,7 @@ private void searchRecord() {
     private javax.swing.JTextField jTextField5;
     private javax.swing.JLabel photoLabel;
     private javax.swing.JPanel photoPanel;
+    private javax.swing.JButton sortButton;
     private javax.swing.JButton uploadPhotoButton;
     // End of variables declaration//GEN-END:variables
 }
